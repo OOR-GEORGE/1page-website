@@ -1,0 +1,192 @@
+/* Base styles */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color:lightgrey ;
+    font-family: Arial;
+    line-height: 50px;
+}
+
+/* @ media features */
+@media (min-width:768px){
+    .features-grid{
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width:1200px) {
+    .features-grid{
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Header/ Navbar */
+header{
+    background-color: black;
+    color: white;
+    padding:1.5rem;
+}
+
+nav{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo{
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+nav ul{
+    display: flex;
+    list-style: none;
+    gap: 50px;
+    margin-right: 20px;
+    width: 400px;
+    justify-content: space-between;
+}
+
+nav ul a{
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+}
+
+/* Animation */
+@keyframes slideIn{
+    from{transform: translateX(-450px); opacity: 0;}
+    to{transform: translateX(0); opacity: 1;}
+}
+
+@keyframes bouncein{
+    0%  {transform: scale(0.5); opacity: 0;}
+    20% {transform: scale(1.0); opacity: 1;}
+    40% {transform: scale(1.5); opacity: 1;}
+    60% {transform: scale(1.0); opacity: 1;}
+    80% {transform: scale(0.5);}
+    100%{transform: scale(1);}
+}
+
+/* Hero section */
+.hero{
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.hero-text h1{
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    animation: slideIn 1s ease forwards;
+}
+
+.my-button{
+    background-color: green;
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 10px;
+    margin-top: 1rem;
+    font-size: 1rem;
+    transition: background 4s ease, transform 0.5s ease;
+    animation: bouncein 1s ease forwards;
+}
+
+.my-button:hover{
+    background-color: purple;
+    transform: scale(1.5);
+}
+
+.my-button:focus{
+    outline: 3px solid orange;
+}
+
+
+
+/* Feature Section */
+.features{
+    padding: 2rem 1rem;
+    text-align: center;
+}
+
+.features h2{
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: green;
+}
+
+.features-grid{
+    display: grid;
+    grid-template-columns:3, 250px 1fr; 
+    gap: 1.5rem;
+    /* background-color: orange; */
+}
+
+.features-card{
+    background-color: bisque;
+    padding: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px black;
+}
+
+.features-card img{
+    width: 50%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+.features-card h3{
+    margin-bottom: 0.5rem;
+    color: darkslategray;
+}
+
+.features-card:nth-child(2){
+    border: 2px solid green;
+}
+
+.features-card:nth-child(3)::before{
+    content: "featured";
+    position: relative;
+    top: 10px;
+    right: 10px;
+    background-color: green;
+    padding: 0.5 1rem;
+    border-radius: 5px;
+}
+
+.features-card:nth-child(3)::after{
+    content: "Bestseller";
+    position: relative;
+    bottom: 10px;
+    left: 10px;
+    background-color: #ff9800;
+    color: white;
+    padding: 0.5 1rem;
+    border-radius: 5px;
+}
+
+.feature-img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+
+footer{
+    text-align: center;
+    padding: 2rem;
+    margin-top: 20px;
+    background-color: black;
+    color: white;
+    height: 200px;
+    margin-bottom: 0;
+}
